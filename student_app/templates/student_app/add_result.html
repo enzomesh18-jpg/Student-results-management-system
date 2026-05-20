@@ -1,0 +1,50 @@
+{% extends 'student_app/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>Add Result</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Student</label>
+<select name="student" class="form-control">
+{% for student in students %}
+<option value="{{ student.id }}">{{ student.name }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="mb-3">
+<label>Unit</label>
+<select name="unit" class="form-control">
+{% for unit in units %}
+<option value="{{ unit.id }}">{{ unit.name }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="mb-3">
+<label>Assignment</label>
+<input type="number" step="0.1" name="assignment" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>CAT</label>
+<input type="number" step="0.1" name="cat" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Exam</label>
+<input type="number" step="0.1" name="exam" class="form-control">
+</div>
+
+<button class="btn btn-success">Save Result</button>
+
+</form>
+
+</div>
+
+{% endblock %}

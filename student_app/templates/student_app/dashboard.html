@@ -1,0 +1,61 @@
+{% extends 'student_app/base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Dashboard</h1>
+
+    <div class="row">
+
+        <!-- Total Students Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm text-white bg-primary h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div>
+                        <h5 class="card-title">Total Students</h5>
+                        <h3>{{ total_students }}</h3>
+                        <a href="{% url 'student_list' %}" class="text-white btn btn-outline-light">View Students</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Courses Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm text-white bg-success h-100">
+                <div class="card-body d-flex align-items-center">
+                    
+                    <div>
+                        <h5 class="card-title">Total Courses</h5>
+                        <h3>{{ total_courses }}</h3>
+                        <a href="{% url 'course_list' %}" class="text-white btn btn-outline-light">View Courses</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    <!-- Results Card -->
+<div class="col-md-3 mb-4">
+    <div class="card shadow-sm text-white bg-info h-100">
+        <div class="card-body d-flex align-items-center">
+            <div>
+                <h5 class="card-title">Total Results</h5>
+                <h3>{{ total_results }}</h3>
+                <a href="{% url 'result_list' %}" class="text-white btn btn-outline-light">View Results</a>
+            </div>
+        </div>
+    </div>
+</div>
+</div> <!-- container end -->
+{% endblock %}
+</body>
+</html>

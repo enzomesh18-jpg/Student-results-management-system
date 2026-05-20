@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete unit</title>
+</head>
+<body>
+  {% extends 'student_app/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Delete Unit</h2>
+
+    <div class="alert alert-danger">
+        Are you sure you want to delete <strong>{{ unit.name }}</strong>?
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'unit_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}  
+</body>
+</html>

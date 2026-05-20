@@ -1,0 +1,68 @@
+{% extends 'student_app/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>{{ student.name }} Results</h2>
+
+<p><strong>Course:</strong> {{ student.course.name }}</p>
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Unit</th>
+<th>Assignment</th>
+<th>CAT</th>
+<th>Exam</th>
+<th>Total</th>
+<th>Grade</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for result in results %}
+<tr>
+
+<td>{{ forloop.counter }}</td>
+<td>{{ result.unit.name }}</td>
+<td>{{ result.assignment }}</td>
+<td>{{ result.cat }}</td>
+<td>{{ result.exam }}</td>
+<td>{{ result.total }}</td>
+<td>{{ result.grade }}</td>
+
+<td>
+<a href="{% url 'edit_result' result.id %}" 
+class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<a href="{% url 'delete_result' result.id %}" 
+class="btn btn-danger btn-sm">
+Delete
+</a>
+</td>
+
+</tr>
+{% empty %}
+<tr>
+<td colspan="8">No results found</td>
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<a href="{% url 'student_list' %}" class="btn btn-secondary">
+Back to Students
+</a>
+
+</div>
+
+{% endblock %}
